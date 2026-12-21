@@ -199,6 +199,8 @@ export class PromaAgent {
 }
 ```
 
+本章 README 的 [stdio MCP 配置](./README.md#5-为-sdk-实例配置-stdio-mcp) 说明了 `getDefaultOptions` 的传参路径，以及当前聊天路由的默认行为。
+
 #### AgentEvent 类型
 
 **位置**：`packages/shared/src/agent/agent-event.ts`
