@@ -277,6 +277,35 @@ while (true) {
 }
 ```
 
+### 5. 为 SDK 实例配置 stdio MCP
+
+`getDefaultOptions` 会把非空的 `mcpServers` 传给 SDK 的 `query`。例如在
+`packages/shared/src/agent/` 内创建实验脚本，用本章的辅助函数构造连接：
+
+```typescript
+import { createStdioMcpServer, getDefaultOptions } from './options';
+
+const key = process.env.ACEDATACLOUD_API_TOKEN;
+if (!key) throw new Error('请在运行进程的环境中设置应用密钥');
+
+const options = getDefaultOptions({
+  workingDirectory: process.cwd(),
+  mcpServers: {
+    serp: createStdioMcpServer('uvx', ['mcp-serp==2026.12.15.0'], {
+      ACEDATACLOUD_API_TOKEN: key,
+    }),
+  },
+});
+```
+
+安装 `uv` 并确认运行 SDK 的进程能找到 `uvx`。把 `options` 用于自己的 SDK
+实验，或把同一个 `mcpServers` 对象传给 `PromaAgent` 的构造参数。当前
+`app/api/chat/route.ts` 未传入此参数，运行 `pnpm dev` 不会自动注册此服务。
+
+用本地 MCP 客户端先做工具发现。示例工具 `serp_list_search_types` 只列出
+支持的搜索类型。发现工具和成功执行收费搜索是两个验证步骤。真实搜索
+使用 Ace Data Cloud 应用密钥并按用量计费。
+
 ---
 
 ## 📚 详细文档
